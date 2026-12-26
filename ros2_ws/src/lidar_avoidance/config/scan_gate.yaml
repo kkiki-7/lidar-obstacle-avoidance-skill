@@ -1,0 +1,27 @@
+# lidar_scan_gate parameters. Values are the ORIGINAL FishBot 4WD car
+# (0.280 m x 0.185 m, laser 0.09 m behind centre). A new vehicle MUST re-measure.
+# Write floats with a decimal point (0.0, not 0), ROS parameters are typed.
+lidar_scan_gate:
+  ros__parameters:
+    input_topic: /cmd_vel_raw      # teleop / planner publishes here (geometry_msgs/Twist)
+    output_topic: /cmd_vel         # base controller subscribes here
+    base_frame: base_footprint     # ground projection of the chassis centre, x forward
+    max_linear_speed: 0.25         # m/s
+    max_angular_speed: 0.25        # rad/s
+    linear_accel: 0.10             # m/s^2
+    angular_accel: 0.4             # rad/s^2
+    allow_reverse: false           # original car never reverses under the gate
+    scan_timeout: 0.4              # s
+    command_timeout: 0.25          # s
+    min_scan_points: 20
+    min_obstacle_height: -1.0      # m; -1.0 = off. Balance car: 0.03 (drop floor hits)
+    # Envelope (see lidar_avoidance/safety.py)
+    self_box_x: 0.145              # chassis self-hit filter, half length + margin
+    self_box_y: 0.095              # chassis self-hit filter, half width + margin
+    half_length: 0.14              # chassis half length
+    stop_margin: 0.09              # fixed clearance beyond the chassis edge
+    stop_time: 0.5                 # look-ahead = speed * stop_time
+    half_corridor: 0.165           # half width of the driving corridor
+    turn_radius: 0.235             # circle enclosing the chassis when turning in place
+    min_hits: 2
+    min_front_returns: 5
